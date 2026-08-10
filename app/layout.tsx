@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
+import PaymentModal from "@/components/PaymentModal";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -47,6 +48,9 @@ export default function RootLayout({
             <main className="flex-1 overflow-hidden relative">
               {children}
             </main>
+
+            {/* Payment Checkout Modal Overlay */}
+            <PaymentModal />
 
             {/* Bottom navigation */}
             <BottomNav />

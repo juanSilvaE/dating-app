@@ -9,10 +9,21 @@ interface AppState {
   conversations: Conversation[];
   matchedUser: User | null;
 
+  // Premium & Payment State
+  isPremium: boolean;
+  activePlan: string | null;
+  isPaymentModalOpen: boolean;
+  selectedPlanForCheckout: string | null;
+
   likeUser: (user: User) => void;
   dislikeUser: (user: User) => void;
   dismissMatchModal: () => void;
   resetApp: () => void;
+
+  // Payment Actions
+  openPaymentModal: (plan?: string) => void;
+  closePaymentModal: () => void;
+  activatePlan: (planName: string) => void;
 }
 
 const buildInitialState = () => {
@@ -34,6 +45,10 @@ export const useAppStore = create<AppState>()(
           matches,
           conversations,
           matchedUser: null as User | null,
+          isPremium: false,
+          activePlan: null as string | null,
+          isPaymentModalOpen: false,
+          selectedPlanForCheckout: null as string | null,
         };
       })(),
 
@@ -74,6 +89,30 @@ export const useAppStore = create<AppState>()(
           matches,
           conversations,
           matchedUser: null,
+          isPremium: false,
+          activePlan: null,
+          isPaymentModalOpen: false,
+          selectedPlanForCheckout: null,
+        });
+      },
+
+      openPaymentModal: (plan = "Spark Premium") => {
+        set({
+          isPaymentModalOpen: true,
+          selectedPlanForCheckout: plan,
+        });
+      },
+
+      closePaymentModal: () => {
+        set({ isPaymentModalOpen: false, selectedPlanForCheckout: null });
+      },
+
+      activatePlan: (planName: string) => {
+        set({
+          isPremium: true,
+          activePlan: planName,
+          isPaymentModalOpen: false,
+          selectedPlanForCheckout: null,
         });
       },
     }),
@@ -84,6 +123,8 @@ export const useAppStore = create<AppState>()(
         likedUsers: state.likedUsers,
         matches: state.matches,
         conversations: state.conversations,
+        isPremium: state.isPremium,
+        activePlan: state.activePlan,
       }),
     }
   )

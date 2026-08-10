@@ -5,12 +5,21 @@ import { AnimatePresence } from "framer-motion";
 import { useAppStore } from "@/lib/store";
 import SwipeCard from "@/components/SwipeCard";
 import MatchModal from "@/components/MatchModal";
-import { X, Heart, Star, RefreshCw } from "lucide-react";
+import { X, Heart, Star, RefreshCw, Zap, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function DiscoverPage() {
-  const { swipeQueue, matchedUser, likeUser, dislikeUser, dismissMatchModal, resetApp } =
-    useAppStore();
+  const {
+    swipeQueue,
+    matchedUser,
+    isPremium,
+    activePlan,
+    likeUser,
+    dislikeUser,
+    dismissMatchModal,
+    resetApp,
+    openPaymentModal,
+  } = useAppStore();
 
   const topUser = swipeQueue[swipeQueue.length - 1];
   const nextUser = swipeQueue[swipeQueue.length - 2];
@@ -26,13 +35,29 @@ export default function DiscoverPage() {
   return (
     <div className="h-full flex flex-col bg-[#0f0f13]">
       {/* Header */}
-      <div className="flex items-center justify-center px-5 py-3 shrink-0">
+      <div className="flex items-center justify-between px-5 py-3 shrink-0">
         <div className="flex items-center gap-1.5">
           <span className="text-2xl font-black bg-gradient-to-r from-rose-400 to-pink-500 bg-clip-text text-transparent">
             Spark
           </span>
           <span className="text-rose-400 text-xl">✦</span>
         </div>
+
+        {/* Premium Upgrade Button or Active Badge */}
+        {isPremium ? (
+          <div className="flex items-center gap-1.5 bg-gradient-to-r from-rose-500/20 to-purple-500/20 border border-rose-500/30 text-rose-300 text-xs px-2.5 py-1 rounded-full font-bold">
+            <Sparkles size={12} className="text-rose-400" />
+            <span>{activePlan || "Premium"}</span>
+          </div>
+        ) : (
+          <button
+            onClick={() => openPaymentModal("Spark Premium")}
+            className="flex items-center gap-1 bg-gradient-to-r from-amber-400 to-rose-500 text-black font-extrabold text-[11px] px-3 py-1 rounded-full shadow-md active:scale-95 transition-transform"
+          >
+            <Zap size={12} fill="black" />
+            <span>GET PREMIUM</span>
+          </button>
+        )}
       </div>
 
       {/* Card Stack */}
@@ -97,7 +122,11 @@ export default function DiscoverPage() {
             <X size={26} strokeWidth={2.5} />
           </button>
 
-          <button className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 active:scale-90 transition-transform hover:bg-blue-500/10">
+          <button
+            onClick={() => openPaymentModal("Spark Gold")}
+            title="Super Like — Premium feature"
+            className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 active:scale-90 transition-transform hover:bg-blue-500/10"
+          >
             <Star size={18} />
           </button>
 
